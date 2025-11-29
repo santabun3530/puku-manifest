@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: puku-config
+  namespace: puku-app
+data:
+  SECRET_KEY: "de6b19b222"
+  ALGORITHM: "HS256"
+  ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+  USER_SERVICE_URL: "http://user-service:8001"
+  RECIPE_SERVICE_URL: "http://recipe-service:8002"
+  RATING_SERVICE_URL: "http://rating-service:8003"
+  REACT_APP_API_URL: "http://192.168.121.208/api/users"
+  REACT_APP_RECIPE_SERVICE_URL: "http://192.168.121.208/api/recipes"
+  REACT_APP_RATING_SERVICE_URL: "http://192.168.121.208/api/ratings"
+  NODE_ENV: "production"
