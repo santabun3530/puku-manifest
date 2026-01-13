@@ -1,0 +1,6 @@
+database issue solve
+go inside in postgress db 
+then run below the command
+
+ALTER TABLE users 
+ALTER TABLE users ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT TRUE;
