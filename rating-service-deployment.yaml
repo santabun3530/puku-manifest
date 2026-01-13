@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: rating-service
-        image: satabun3530/puku-app-rating:latest
+        image: satabun3530/puku-app-rating:41
         ports:
         - containerPort: 8003
         env:

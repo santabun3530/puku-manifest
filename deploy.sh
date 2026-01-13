@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Ensure proper kubeconfig
-if [ ! -f "$HOME/.kube/config" ]; then
-    mkdir -p $HOME/.kube
-    sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
-    sudo chown $(id -u):$(id -g) $HOME/.kube/config
-fi
+#if [ ! -f "$HOME/.kube/config" ]; then
+ #   mkdir -p $HOME/.kube
+  #  sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
+#    sudo chown $(id -u):$(id -g) $HOME/.kube/config
+#fi
 
 echo "🚀 Deploying Puku App to Kubernetes..."
 
@@ -47,7 +47,7 @@ kubectl apply -f frontend-deployment.yaml
 kubectl apply -f frontend-service.yaml
 
 # Apply Ingress
-kubectl apply -f ingress.yaml
+#kubectl apply -f ingress.yaml
 
 echo "✅ Deployment completed!"
 echo "📋 Check status with: kubectl get all -n puku-app"

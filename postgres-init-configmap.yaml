@@ -22,7 +22,7 @@ data:
         ingredients TEXT NOT NULL,
         instructions TEXT NOT NULL,
         prep_time INTEGER,
-        cook_time INTEGER,
+        cooking_time INTEGER,
         servings INTEGER,
         user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -51,3 +51,13 @@ data:
     INSERT INTO ratings (rating, comment, user_id, recipe_id) VALUES 
     (5, 'Amazing recipe! Very authentic.', 2, 1),
     (4, 'Good but needs more spice.', 1, 2);
+
+
+
+
+
+
+
+
+
+

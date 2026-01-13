@@ -1,0 +1,56 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: puku-ingress
+  namespace: puku-app
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: pukuapp.local
+    http:
+      paths:
+      # Direct backend service calls (no /api prefix)
+      - path: /users
+        pathType: Prefix
+        backend:
+          service:
+            name: user-service
+            port:
+              number: 8001
+      - path: /recipes
+        pathType: Prefix
+        backend:
+          service:
+            name: recipe-service
+            port:
+              number: 8002
+      - path: /ratings
+        pathType: Prefix
+        backend:
+          service:
+            name: rating-service
+            port:
+              number: 8003
+      # Static files
+      - path: /static
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+      - path: /assets
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+      # Frontend catch-all
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80

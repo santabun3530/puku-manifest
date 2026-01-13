@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: user-service
-        image: satabun3530/puku-app-user:latest
+        image: satabun3530/puku-app-user:41
         ports:
         - containerPort: 8001
         env:
